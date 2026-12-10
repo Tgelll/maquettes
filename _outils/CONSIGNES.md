@@ -55,7 +55,17 @@ Théo Boucly
 06 71 84 11 78
 ```
 
-## 2. Choix des nouveaux commerces (jusqu'à 5)
+## 1 bis. Mails déjà prêts (à faire avant d'en créer de nouveaux)
+Si `_outils/a-envoyer.json` contient des entrées, traiter chacune :
+1. Vérifier que `https://tgelll.github.io/maquettes/<slug>/` répond bien.
+2. Vérifier que le brouillon existe encore, avec `get_draft`.
+3. L'envoyer avec `send_message`, en passant `draftId`.
+4. Poser le libellé `Label_1` sur le fil créé.
+5. Retirer l'entrée du fichier.
+
+Ensuite, faire un commit et un push du fichier mis à jour. Ces commerces comptent dans le quota de 5 du jour.
+
+## 2. Choix des nouveaux commerces (jusqu'à 5 au total, en comptant ceux de l'étape 1 bis)
 Zone : 50 km autour d'Épernay. Commencer par les plus proches, puis élargir.
 - Proche : Épernay, Aÿ, Mareuil, Hautvillers, Cumières, Dizy, Magenta, Avize, Cramant, Oger, Le Mesnil, Vertus, Chouilly, Pierry, Moussy, Mardeuil.
 - Jusqu'à 30 km : Dormans, Châtillon-sur-Marne, Montmort, Avenay, Bouzy, Ambonnay, Tours-sur-Marne, Louvois, Rilly, Verzy, Verzenay.
@@ -67,6 +77,7 @@ Zone : 50 km autour d'Épernay. Commencer par les plus proches, puis élargir.
 En cas de doute sur la distance (à vol d'oiseau ou par la route), vérifier qu'elle ne dépasse pas 50 km depuis Épernay.
 
 Types de commerces : vignerons et maisons de champagne, restaurants, hôtels et chambres d'hôtes, boulangers, pâtissiers, chocolatiers, fromagers, traiteurs, fleuristes, artisans, caves, épiceries fines.
+Déjà écartés : Hostellerie du Mont Aimé, Domaine de Vincine, Maison Suty, Copin-Cautel et Philizot ont un site récent. Gaston Poittevin n'a pas de site, Carillon Gourmand ne publie pas d'email, et Hôtel Bagatelle passe par l'agence de la chaîne Logis.
 Pistes déjà repérées mais pas encore vérifiées :
 - Hostellerie du Mont Aimé ;
 - Hôtel-Restaurant Bagatelle ;
