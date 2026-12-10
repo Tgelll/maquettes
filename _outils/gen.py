@@ -9,10 +9,14 @@ import datetime
 _d = datetime.date.today(); DATE = f'{MOIS[_d.month-1]} {_d.year}'
 
 def img(site, src, name, w=1400, crop=None, q=82):
-    if src.startswith('http'):
-        return src  # photo liée directement depuis le site du commerce
     os.makedirs(f'{OUT}/{site}/img', exist_ok=True)
-    im = Image.open(SRC + src)
+    if src.startswith('http'):
+        # Les artifacts Claude n'affichent que leurs propres fichiers : on télécharge la photo.
+        import urllib.request, io
+        req = urllib.request.Request(src, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36'})
+        im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=30).read()))
+    else:
+        im = Image.open(SRC + src)
     if im.mode in ('RGBA', 'LA', 'P'):
         im = im.convert('RGBA'); bg = Image.new('RGB', im.size, (255, 255, 255)); bg.paste(im, mask=im.split()[-1]); im = bg
     else:
@@ -37,7 +41,7 @@ def build(s):
     out = []
     a = out.append
     a(f'''<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer"><title>{E(s['name'])}</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family={furl}&display=swap" rel="stylesheet">
+<title>{E(s['name'])}</title><meta name="claude:search" content="Maquette de démonstration du site internet de {E(s['name'])} ({E(s['tagline'])}) : présentation, offre, photos, horaires et formulaire de contact."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family={furl}&display=swap" rel="stylesheet">
 <style>
 /* VOICE {E(s['voice'])}
    IDEA the house's own photographs, shown large and edited like a printed brochure

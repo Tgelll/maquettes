@@ -55,15 +55,15 @@ Théo Boucly
 06 71 84 11 78
 ```
 
-## 1 bis. Mails déjà prêts (à faire avant d'en créer de nouveaux)
-Si `_outils/a-envoyer.json` contient des entrées, traiter chacune :
-1. Vérifier que `https://tgelll.github.io/maquettes/<slug>/` répond bien.
-2. Vérifier que le brouillon existe encore, avec `get_draft`.
-3. L'envoyer avec `send_message`, en passant `draftId`.
-4. Poser le libellé `Label_1` sur le fil créé.
-5. Retirer l'entrée du fichier.
-
-Ensuite, faire un commit et un push du fichier mis à jour. Ces commerces comptent dans le quota de 5 du jour.
+## 1 bis. Envoyer les mails dont la maquette est publique
+Les maquettes sont des artifacts Claude. Elles sont privées à leur création, et c'est Théo qui les passe en public.
+1. Lister les brouillons Gmail avec `list_drafts`.
+2. Pour chaque brouillon dont l'objet contient « proposition de maquette pour votre nouveau site internet », trouver le lien https://claude.ai/artifact/… dans le corps du mail.
+   - **Ne jamais envoyer le brouillon r1681900340556828839 (Bourmault)**, ni aucun brouillon qui mentionne Bourmault.
+3. Appeler `get_artifact` avec ce lien.
+   - Lecture « public » : envoyer le brouillon (`send_message` avec `draftId`), puis poser le libellé `Label_1` sur le fil.
+   - Sinon : ne rien envoyer et l'indiquer dans le récapitulatif, comme maquette à passer en public.
+4. Ces envois comptent dans le quota de 5 nouveaux commerces par jour.
 
 ## 2. Choix des nouveaux commerces (jusqu'à 5 au total, en comptant ceux de l'étape 1 bis)
 Zone : 50 km autour d'Épernay. Commencer par les plus proches, puis élargir.
@@ -98,22 +98,25 @@ Critères pour retenir un commerce :
 
 Le site s'ouvre avec WebFetch. Pour lister les images : WebFetch avec la consigne « liste toutes les URL absolues des images <img> et des images de fond ». Ne retenir que les photos en https et assez grandes. Pas de logos minuscules ni d'icônes.
 
-## 3. Fabrication du site
-- Générateur : `_outils/gen.py`. Format attendu : `_outils/exemple.json`, une liste contenant un objet par site.
-- Dans `images`, mettre directement **l'URL https de la photo** sur le site du commerce, sans téléchargement. Le générateur l'insère telle quelle.
-- Lancer `cd <dépôt> && OUT=. python3 _outils/gen.py _outils/jour.json`. Cela crée `./<slug>/index.html`. `slug` doit être court, en minuscules, avec des tirets, par exemple `fromagerie-vincine`.
+## 3. Fabrication du site (artifact Claude, avec les vraies photos)
+- Générateur : `_outils/gen.py`. Format : `_outils/exemple.json`, une liste d'objets.
+- Dans `images`, mettre l'URL https de chaque photo publiée sur le site du commerce. Le générateur la télécharge, la redimensionne et l'enregistre dans `<slug>/img/`. Un artifact n'affiche aucune image distante : il faut donc embarquer les fichiers.
+- Lancer `OUT=/tmp/sites python3 _outils/gen.py /tmp/jour.json`. Le générateur crée `/tmp/sites/<slug>/index.html`, `img/*.jpg` et `files.json`.
+- **Si le téléchargement des photos est refusé par le réseau (erreur 403 du proxy) : ne créer aucun site.** Ce jour-là, faire seulement les relances et l'étape 1 bis. Prévenir Théo dans le récapitulatif : il doit autoriser l'accès à tous les domaines dans claude.ai → Paramètres → Capacités. Ne jamais livrer un site sans photos.
+- Publier avec `publish_files` du serveur claude-artifacts :
+  - `files` = le contenu de `files.json`, avec les chemins absolus ;
+  - `title` = nom du commerce ;
+  - `icon` = « site ».
+  Si aucune page n'a encore été publiée dans la séance, lire `guide`, sujet `pages`. Noter l'URL de l'artifact, de la forme https://claude.ai/artifact/….
 - Qualité attendue : site professionnel, qui donne envie d'acheter, et pas « IA sans vie ».
-  - Reprendre les vrais textes, en les reformulant pour les mettre en valeur, mais sans jamais rien inventer.
-  - Choisir une palette adaptée au métier, avec un contraste lisible.
+  - Reprendre les vrais textes, reformulés, sans jamais rien inventer.
+  - Choisir une palette adaptée au métier.
   - Mettre la mention Loi Evin (`alcool: true`) pour tout ce qui concerne le vin ou les alcools.
   - Vérifier que les horaires, l'adresse et les téléphones sont exacts.
-- Vérifier chaque photo : une requête HEAD avec curl ne suffit pas toujours à cause du proxy. Si une photo ne s'affiche pas sur GitHub Pages, la remplacer ou supprimer le bloc. Écarter un commerce dont trop peu de photos fonctionnent.
-- Ne pas committer `_outils/jour.json`.
-- `git add <slug> && git commit && git push` sur `main`.
-- Attendre environ 1 à 2 minutes, puis vérifier que `https://tgelll.github.io/maquettes/<slug>/` répond en 200 avec WebFetch. Si la page ne répond pas, **ne pas envoyer le mail**.
+- Garder le dossier `/tmp/sites`. Ne rien pousser sur GitHub : le dépôt sert seulement à lire les outils et les consignes.
 
-## 4. Mail de prospection
-Utiliser `send_message`. Ensuite, poser le libellé Gmail « Prospection » (id `Label_1`) sur le fil créé, avec `label_thread`. Ce libellé est indispensable au suivi des relances.
+## 4. Mail de prospection : en BROUILLON seulement
+Créer le mail avec `create_draft`, sans l'envoyer : la maquette est encore privée. Il partira à l'étape 1 bis d'une séance suivante, quand Théo l'aura passée en public. Le lien à mettre dans le mail est l'URL claude.ai de l'artifact.
 
 Objet : `[Nom du commerce] : proposition de maquette pour votre nouveau site internet`
 
@@ -126,7 +129,7 @@ Je me permets de vous contacter car je réalise des sites internet pour les comm
 En consultant votre site actuel, j'ai remarqué que [2 ou 3 défauts RÉELS et précis, formulés avec tact, et ce qui mériterait d'être mieux mis en valeur].
 
 J'ai donc pris l'initiative de vous préparer, à titre gracieux, une maquette de ce que pourrait être votre nouveau site, réalisée avec vos propres photos et vos textes :
-https://tgelll.github.io/maquettes/<slug>/
+https://claude.ai/artifact/<id>
 
 Il s'agit bien d'une maquette de démonstration. Elle présente notamment :
 - [point 1]
@@ -149,8 +152,9 @@ Si vous ne souhaitez pas être recontacté(e), il vous suffit de répondre « st
 ```
 
 ## 5. Récapitulatif pour Théo
-À la fin de la séance, écrire un court message de récapitulatif. Il contient :
-- en premier, les RÉPONSES À TRAITER ;
-- les relances envoyées ;
-- les nouveaux sites, chacun avec son lien et l'adresse email du destinataire ;
-- les commerces écartés, avec la raison.
+À la fin de la séance, envoyer une notification push avec PushNotification : le résumé, entre balises <routine_summary>. Envoyer ensuite le même texte avec SendUserMessage. Le message contient, dans cet ordre :
+1. RÉPONSES À TRAITER, en premier.
+2. **À PASSER EN PUBLIC**, une ligne par maquette : le nom du commerce et le lien de l'artifact. Préciser qu'il suffit d'ouvrir chaque lien, puis Partager → Public. Les mails partiront automatiquement à la séance suivante (14h37 ou le lendemain 9h06).
+3. Les mails envoyés.
+4. Les relances envoyées.
+5. Les commerces écartés, avec la raison.
