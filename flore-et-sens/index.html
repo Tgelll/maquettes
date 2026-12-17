@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Flore et Sens</title><meta name="claude:search" content="Maquette de démonstration du site internet de Flore et Sens (Artisan fleuriste · Châlons-en-Champagne) : présentation, offre, photos, horaires et formulaire de contact."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE 
+   IDEA the house's own photographs, shown large and edited like a printed brochure
+   PICTURE their real photos: hero collage, product rows, gallery
+   COLOUR #f6f4ee ground, #2f4434 deep, #c46a7a accent
+   TYPE Cormorant Garamond + Karla
+   LAYOUT hero split text / photo collage; facts strip; alternating photo rows; offer grid; colour band; gallery; visit and form; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ee,#121512);--ink:light-dark(#1f2a22,#ecf0ea);--paper:light-dark(#ffffff,#1a1f1b);--deep:#2f4434;--acc:#c46a7a;--acc2:light-dark(#8e3f50,#c46a7a);--line:light-dark(#e4e2d8,#2d342e);--mute:light-dark(#5f6a62,#a9b3ab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Karla",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+img{max-width:100%;display:block}a{color:inherit}
+.band{padding:clamp(44px,6vw,96px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.rule{display:block;width:56px;height:2px;background:var(--acc);margin:0 0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:6px;font:500 16px "Karla",sans-serif;text-decoration:none;white-space:nowrap;border:1.5px solid var(--acc);cursor:pointer}
+.fill{background:var(--acc);color:#ffffff}.ghost{background:transparent;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.ph{overflow:hidden;background:var(--paper)}.ph img{width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.demo{background:var(--acc);color:#ffffff;font-size:14px;text-align:center;padding:8px 16px}
+nav{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:13px max(5vw,16px)}
+.logo{font-family:"Cormorant Garamond",serif;font-size:23px;text-decoration:none;margin-right:auto;line-height:1.05}
+.logo small{display:block;font-family:"Karla",sans-serif;font-size:11.5px;letter-spacing:.12em;color:var(--acc);margin-top:3px}
+nav a.l{text-decoration:none;font-size:15px;opacity:.88}nav a.l:hover{opacity:1;color:var(--acc)}
+@media(max-width:860px){nav a.l{display:none}}
+</style>
+<div class="demo">Maquette de démonstration réalisée avec vos photos et vos textes — ce n'est pas le site officiel.</div>
+<nav><div class="wrap"><a class="logo" href="#top">Flore et Sens<small>Artisan fleuriste · Châlons-en-Champagne</small></a><a class="l" href="#savoir-faire">Savoir-faire</a><a class="l" href="#creations">Créations</a><a class="l" href="#distributeur">Distributeur 24h/24</a><a class="l" href="#visite">Commander</a><a class="btn fill" style="min-height:42px;padding:0 18px" href="#visite">Commander</a></div></nav>
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4.5vw,64px);align-items:center}
+.hero h1{font-size:clamp(42px,6vw,78px)}.hero h1 em{font-style:italic;color:var(--acc2)}
+.hero p{font-size:clamp(17px,1.5vw,19px);max-width:48ch;color:var(--mute);margin:20px 0 28px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.col{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:clamp(360px,44vw,560px)}
+.col .hm{grid-row:span 2;border-radius:10px}.col .hs{border-radius:10px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.col{height:auto;grid-template-rows:auto}.col .hm{grid-row:auto;grid-column:span 2;aspect-ratio:4/3}.col .hs{aspect-ratio:1}}
+</style>
+<header class="band hero" id="top"><div class="wrap"><div><span class="rule"></span><h1>Des fleurs choisies, <em>des compositions qui vous ressemblent.</em></h1><p>Christelle Freville a créé Flore et Sens en 2019, rue du Faubourg Saint-Antoine. Bouquets, plantes, mariages, naissances ou deuil : des créations modernes et soignées, pour chaque occasion.</p>
+<div class="ctas"><a class="btn fill" href="#visite">Commander un bouquet</a><a class="btn ghost" href="#creations">Voir nos créations</a></div></div>
+<div class="col"><div class="ph hm"><img src="https://www.flore-et-sens51.fr/content/galleries/accueil/composition8.jpg" alt="Bouquet de saison de Flore et Sens"></div><div class="ph hs"><img src="https://www.flore-et-sens51.fr/modules/slideshow/images/1/slid1-large.jpg" alt="La devanture de la boutique"></div><div class="ph hs"><img src="https://www.flore-et-sens51.fr/content/galleries/accueil/composition16.jpg" alt="Composition d&#x27;orchidées"></div></div></div></header>
+<style>.facts{background:var(--deep);color:#fff;padding-block:clamp(26px,3vw,40px)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.f b{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(26px,3vw,38px);line-height:1.1;color:var(--acc)}.f span{font-size:15px;opacity:.85}
+@media(max-width:760px){.facts .wrap{grid-template-columns:1fr 1fr}}</style>
+<section class="band facts"><div class="wrap"><div class="f"><b>Depuis 2019</b><span>à Châlons-en-Champagne</span></div><div class="f"><b>Fleurs &amp; plantes</b><span>coupées et en pot</span></div><div class="f"><b>Distributeur</b><span>de fleurs 24h/24</span></div><div class="f"><b>Livraison</b><span>dans les délais convenus</span></div></div></section>
+<style>#savoir-faire h2{font-size:clamp(36px,4.6vw,56px)}.lead{max-width:60ch;color:var(--mute);margin:12px 0 44px}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(22px,4.5vw,64px);align-items:center;margin-bottom:clamp(38px,5vw,72px)}
+.row:nth-child(even) .rp{order:2}.rp{border-radius:10px;max-height:520px}
+.row h3{font-size:clamp(30px,3.4vw,42px);margin-bottom:12px}.row p{margin:0}
+.row ul{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.row li{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;font-size:15px}
+@media(max-width:760px){.row{grid-template-columns:1fr}.row:nth-child(even) .rp{order:0}}</style>
+<section class="band" id="savoir-faire"><div class="wrap"><span class="rule"></span><h2>Notre savoir-faire</h2><p class="lead">Attentive et précise, toute l&#x27;équipe veille aux petits détails pour des compositions soigneusement finies.</p><div><div class="row"><div class="ph rp" style="aspect-ratio:4/3"><img src="https://www.flore-et-sens51.fr/content/galleries/image%20comp0%203.jpg" alt="L&#x27;intérieur de la boutique" loading="lazy" style="object-position:center"></div><div><h3>Un bouquet pour chaque occasion</h3><p>Un anniversaire, des félicitations, ou simplement par amour : votre fleuriste compose votre bouquet sur place ou sur demande, selon vos goûts et au gré des saisons. Orchidées, plantes en pot et fleurs coupées vous attendent en boutique.</p><ul><li>Bouquets</li><li>Orchidées</li><li>Plantes en pot</li></ul></div></div><div class="row"><div class="ph rp" style="aspect-ratio:4/3"><img src="https://www.flore-et-sens51.fr/content/galleries/ev1.jpg" alt="Décoration florale d&#x27;événement" loading="lazy" style="object-position:center"></div><div><h3>Vos événements fleuris</h3><p>Mariage, baptême, séminaire, festival ou réception privée : Christelle et son équipe imaginent la décoration florale de votre lieu, du centre de table à la composition d&#x27;entrée.</p><ul><li>Mariages</li><li>Baptêmes</li><li>Entreprises</li></ul></div></div></div></div></section>
+<style>#creations{background:var(--paper);border-block:1px solid var(--line)}#creations h2{font-size:clamp(36px,4.6vw,56px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:20px;margin-top:34px}
+.cd{background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.ci{height:240px;display:grid;place-items:center;overflow:hidden}.ci img{width:100%;height:100%}
+.ct{padding:20px 22px 24px;display:grid;gap:8px;align-content:start}.ct .k{font-size:13px;letter-spacing:.06em;color:var(--acc2);font-weight:600}
+.ct h3{font-size:28px}.ct p{margin:0;font-size:16px}
+.ct dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:14.5px;margin:8px 0 0;padding-top:10px;border-top:1px solid var(--line)}.ct dt{color:var(--mute)}.ct dd{margin:0}</style>
+<section class="band" id="creations"><div class="wrap"><span class="rule"></span><h2>Nos créations</h2><p class="lead" style="margin-bottom:0">De la composition classique à la plus sophistiquée, avec le petit brin d&#x27;originalité de la maison.</p><div class="cards"><article class="cd"><div class="ci" style="background:var(--paper)"><img src="https://www.flore-et-sens51.fr/content/galleries/accueil/composition2.jpg" alt="Bouquets de saison" style="object-fit:cover"></div><div class="ct"><span class="k">Bouquet</span><h3>Bouquets de saison</h3><p>Composés à la demande</p></div></article><article class="cd"><div class="ci" style="background:var(--paper)"><img src="https://www.flore-et-sens51.fr/content/galleries/accueil/composition21.jpg" alt="Compositions originales" style="object-fit:cover"></div><div class="ct"><span class="k">Composition</span><h3>Compositions originales</h3><p>Pour offrir ou décorer</p></div></article><article class="cd"><div class="ci" style="background:var(--paper)"><img src="https://www.flore-et-sens51.fr/content/galleries/image%20compo%205.jpg" alt="Orchidées et plantes" style="object-fit:cover"></div><div class="ct"><span class="k">Plantes</span><h3>Orchidées et plantes</h3><p>Un large choix en boutique</p></div></article><article class="cd"><div class="ci" style="background:var(--paper)"><img src="https://www.flore-et-sens51.fr/content/galleries/dueil/tendance/deuil2.jpg" alt="Couronnes et gerbes" style="object-fit:cover"></div><div class="ct"><span class="k">Deuil</span><h3>Couronnes et gerbes</h3><p>Coussins ronds, coniques, compositions de plantes</p></div></article></div><p style="font-size:14px;color:var(--mute);margin-top:18px">Particuliers et professionnels : demandez conseil, nous vous accompagnons dans le choix des fleurs.</p></div></section>
+<style>#distributeur{background:var(--deep);color:#fff}#distributeur .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4.5vw,64px);align-items:center}
+#distributeur h2{font-size:clamp(36px,4.6vw,56px)}#distributeur p{opacity:.88;font-size:18px;max-width:52ch}
+.bl{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:10px}.bl li{padding:12px 16px;border-left:3px solid var(--acc);background:rgba(255,255,255,.07)}
+.bp{border-radius:10px;aspect-ratio:4/3;max-height:620px}
+@media(max-width:820px){#distributeur .wrap{grid-template-columns:1fr}}</style>
+<section class="band" id="distributeur"><div class="wrap"><div><span class="rule"></span><h2>Des fleurs à toute heure</h2><p>Flore et Sens a installé un distributeur de fleurs qui fonctionne 24h/24 : un bouquet pour dire « je t&#x27;aime », pour remercier, ou simplement pour vous faire plaisir, même quand la boutique est fermée.</p><ul class="bl"><li>Ouvert jour et nuit</li><li>Bouquets frais préparés par la boutique</li><li>64 rue du Faubourg Saint-Antoine</li></ul><a class="btn fill" href="#visite">Nous trouver</a></div><div class="ph bp"><img src="https://www.flore-et-sens51.fr/content/galleries/distributeur-automatique.jpg" alt="Le distributeur de fleurs" loading="lazy"></div></div></section>
+<style>#galerie h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:28px}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:12px}.gi{margin:0;border-radius:10px}
+.g0{grid-row:span 2}.g3{grid-column:span 2}
+@media(max-width:760px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:180px}.g3{grid-column:span 2}}</style>
+<section class="band" id="galerie"><div class="wrap"><span class="rule"></span><h2>La boutique en images</h2><div class="gal"><figure class="ph gi g0"><img src="https://www.flore-et-sens51.fr/content/galleries/image%20comp1.jpg" alt="Les fleurs de la boutique" loading="lazy"></figure><figure class="ph gi g1"><img src="https://www.flore-et-sens51.fr/content/galleries/accueil/coussin_rond4.jpg" alt="Coussin rond" loading="lazy"></figure><figure class="ph gi g2"><img src="https://www.flore-et-sens51.fr/content/galleries/image%20compo%204.jpg" alt="Fleurs coupées" loading="lazy"></figure><figure class="ph gi g3"><img src="https://www.flore-et-sens51.fr/modules/slideshow/images/1/slid2-large.jpg" alt="Plantes en pot" loading="lazy"></figure><figure class="ph gi g4"><img src="https://www.flore-et-sens51.fr/content/galleries/dueil/tendance/deuil1.jpg" alt="Composition de deuil" loading="lazy"></figure><figure class="ph gi g0"><img src="https://www.flore-et-sens51.fr/content/galleries/dueil/composition_plantes/composition_plantes2.jpg" alt="Composition de plantes" loading="lazy"></figure><figure class="ph gi g1"><img src="https://www.flore-et-sens51.fr/content/galleries/gal2.jpg" alt="Couronnes" loading="lazy"></figure><figure class="ph gi g2"><img src="https://www.flore-et-sens51.fr/content/galleries/dueil/coussin_rond_conique/coussin_rond1.jpg" alt="Coussin conique" loading="lazy"></figure></div></div></section>
+<style>#visite h2{font-size:clamp(34px,4.4vw,52px)}
+.shops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin:30px 0 44px}
+.shop{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.si{min-height:100%}.st{padding:22px}.st h3{font-size:28px;margin-bottom:6px}.st p{margin:0 0 6px}.n{font-size:14px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15.5px}td{padding:7px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;white-space:nowrap}
+.ctc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+form{display:grid;gap:12px;background:var(--paper);border:1px solid var(--line);padding:24px;border-radius:10px}
+label{font-weight:500;font-size:15px}input,textarea,select{width:100%;font:16px "Karla",sans-serif;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.msg{color:#3f7d3c;min-height:1.4em;font-size:15px}
+@media(max-width:820px){.ctc{grid-template-columns:1fr}.shop{grid-template-columns:1fr}.si{aspect-ratio:16/10}}@media(max-width:480px){.two{grid-template-columns:1fr}}</style>
+<section class="band" id="visite"><div class="wrap"><span class="rule"></span><h2>Venir en boutique</h2><div class="shops"><article class="shop"><div class="ph si"><img src="https://www.flore-et-sens51.fr/modules/slideshow/images/1/slid1-large.jpg" alt="Flore et Sens" loading="lazy"></div><div class="st"><h3>Flore et Sens</h3><p>64 rue du Faubourg Saint-Antoine, 51000 Châlons-en-Champagne</p><p><a href="tel:+33326657069">03 26 65 70 69</a></p><table><tbody><tr><td>Distributeur</td><td>24h/24, 7j/7</td></tr><tr><td>Boutique</td><td>horaires sur demande</td></tr></tbody></table><p class=n>Qualité, créativité, disponibilité, respect des délais de livraison, conseil et accueil chaleureux.</p><a class="btn ghost" style="min-height:44px;margin-top:6px" href="https://www.google.com/maps/search/?api=1&query=64+rue+du+Faubourg+Saint-Antoine,+51000+Châlons-en-Champagne">Itinéraire</a></div></article></div>
+<div class="ctc" id="contact"><div><h2 style="font-size:clamp(30px,3.6vw,42px)">Commander ou demander un devis</h2><p style="color:var(--mute)">Bouquet, événement ou deuil : décrivez votre demande, nous vous rappelons rapidement.</p><p>Email : <a href="mailto:contact@flore-et-sens51.fr">contact@flore-et-sens51.fr</a></p></div>
+<form id="f"><div class="two"><div><label for="nom">Nom *</label><input id="nom" required autocomplete="name"></div><div><label for="tel">Téléphone *</label><input id="tel" type="tel" required autocomplete="tel"></div></div>
+<div><label for="mail">Email</label><input id="mail" type="email" autocomplete="email"></div><div><label for="obj">Votre demande</label><select id="obj"><option>Un bouquet</option><option>Une composition</option><option>Un mariage ou événement</option><option>Deuil</option><option>Autre demande</option></select></div>
+<div><label for="txt">Message *</label><textarea id="txt" rows="4" required></textarea></div><button class="btn fill" type="submit">Envoyer</button><div class="msg" id="msg" role="status"></div></form></div></div></section>
+<style>footer{background:var(--deep);color:#fff;font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 36px;justify-content:space-between}</style>
+<footer class="band" style="padding-block:40px"><div class="wrap"><span>Flore et Sens · Artisan fleuriste · Châlons-en-Champagne</span><span>Maquette de démonstration, décembre 2026 · photos et textes : Flore et Sens</span></div></footer>
+<script>{document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('msg').textContent="Merci ! (Maquette : ce formulaire n'envoie rien pour l'instant.)"})}</script></body></html>
