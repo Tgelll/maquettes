@@ -10,6 +10,8 @@ _d = datetime.date.today(); DATE = f'{MOIS[_d.month-1]} {_d.year}'
 
 def img(site, src, name, w=1400, crop=None, q=82):
     os.makedirs(f'{OUT}/{site}/img', exist_ok=True)
+    if src.startswith('http') and os.environ.get('HOTLINK'):
+        return src  # GitHub Pages : photo liée directement
     if src.startswith('http'):
         # Les artifacts Claude n'affichent que leurs propres fichiers : on télécharge la photo.
         import urllib.request, io
@@ -41,7 +43,7 @@ def build(s):
     out = []
     a = out.append
     a(f'''<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{E(s['name'])}</title><meta name="claude:search" content="Maquette de démonstration du site internet de {E(s['name'])} ({E(s['tagline'])}) : présentation, offre, photos, horaires et formulaire de contact."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family={furl}&display=swap" rel="stylesheet">
+<meta name="referrer" content="no-referrer"><title>{E(s['name'])}</title><meta name="claude:search" content="Maquette de démonstration du site internet de {E(s['name'])} ({E(s['tagline'])}) : présentation, offre, photos, horaires et formulaire de contact."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family={furl}&display=swap" rel="stylesheet">
 <style>
 /* VOICE {E(s['voice'])}
    IDEA the house's own photographs, shown large and edited like a printed brochure
